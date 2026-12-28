@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Lost — Interactive Story</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div>
+        <p class="eyebrow">BRANCHING NARRATIVE</p>
+        <h1>Signal Lost</h1>
+      </div>
+      <div class="stats">
+        <span id="hp-display">HP: 100</span>
+        <span id="inv-display">Bag: empty</span>
+      </div>
+    </header>
+
+    <section class="scene-card">
+      <p id="scene-text" class="scene-text"></p>
+      <div id="choices" class="choices"></div>
+    </section>
+
+    <footer class="actions">
+      <button id="restart-btn" type="button">Restart Story</button>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
