@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal Lost — Interactive Arcade Novel</title>
+  <title>Astral Gate — 2D Anime Adventure</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-theme="canyon">
+<body data-theme="shrine">
   <div class="bg-layer" aria-hidden="true"></div>
   <div class="grain-layer" aria-hidden="true"></div>
 
   <main class="game-shell">
     <header class="hud">
       <div>
-        <p class="eyebrow">INTERACTIVE VISUAL NOVEL</p>
-        <h1>Signal Lost</h1>
+        <p class="eyebrow">ANIME 2D ACTION NOVEL</p>
+        <h1>Astral Gate</h1>
       </div>
       <div class="hud-right">
         <div class="stats">
           <span id="hp-display" class="pill">HP: 100</span>
-          <span id="inv-display" class="pill">Bag: empty</span>
+          <span id="inv-display" class="pill">Relics: none</span>
           <span id="endings-display" class="pill">Endings: 0/3</span>
         </div>
         <div class="controls">
@@ -30,21 +30,37 @@
     </header>
 
     <section class="scene-card" id="scene-card">
-      <div class="art-stage" id="art-stage" aria-hidden="true"></div>
+      <div class="canvas-wrap">
+        <canvas id="world-canvas" width="820" height="290"></canvas>
+        <div id="interact-toast" class="interact-toast" hidden>Press E or click hotspot</div>
+      </div>
+
+      <div class="touch-controls" aria-label="Movement controls">
+        <button type="button" class="pad-btn" data-key="ArrowLeft">◀</button>
+        <button type="button" class="pad-btn" data-key="ArrowRight">▶</button>
+        <button type="button" class="pad-btn" data-key="Space">Jump</button>
+        <button type="button" class="pad-btn" data-key="ShiftLeft">Dash</button>
+        <button type="button" class="pad-btn accent-btn" data-key="KeyE">Act (E)</button>
+      </div>
+
       <div class="scene-body">
-        <div id="scene-badge" class="scene-badge">SECTOR 01</div>
+        <div class="meta-row">
+          <span id="scene-badge" class="scene-badge">ACT I · SKY SHRINE</span>
+          <span class="hint-text">Move: A/D or ◀/▶ · Jump: Space · Dash: Shift · Interact: E</span>
+        </div>
         <p id="scene-text" class="scene-text"></p>
         <div id="choices" class="choices"></div>
       </div>
     </section>
 
     <section class="endings-bar" aria-label="Ending tracker">
-      <span class="endings-label">Discovered Endings:</span>
+      <span class="endings-label">Ending Archive:</span>
       <div id="ending-chips" class="ending-chips"></div>
     </section>
   </main>
 
   <script src="sound.js"></script>
+  <script src="canvas.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

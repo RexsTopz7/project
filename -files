@@ -1,0 +1,30 @@
+[33mcommit 842f4e046d0dc4d2b9988b0d37df9a1669bba743[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Samir <lockinzone765@gmail.com>
+Date:   Mon Dec 28 18:43:37 2026 +0545
+
+    Upgrade to 2D anime adventure with character movement and canvas
+
+ game.js | 287 [32m+++++++++++++++++++++++++++++++++[m[31m-------------------------------[m
+ 1 file changed, 148 insertions(+), 139 deletions(-)
+
+[33mcommit fd7588922cdd751e5d964250635e0241a9deb457[m
+Author: Samir <lockinzone765@gmail.com>
+Date:   Mon Dec 28 18:41:28 2026 +0545
+
+    Upgrade to 2D anime adventure with character movement and canvas
+
+ canvas.js | 357 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ style.css | 282 [32m++++++++++++++[m[31m-----------------------------------[m
+ 2 files changed, 437 insertions(+), 202 deletions(-)
+
+[33mcommit 882ddff17177c486a7c37f6e2630db50e3045562[m
+Author: Samir <lockinzone765@gmail.com>
+Date:   Mon Dec 28 18:32:35 2026 +0545
+
+    Add SVG art, Web Audio SFX, themes, and ending tracker
+
+ game.js    | 242 [32m++++++++++++++++++++++++++++++++++++++++++++[m[31m--------[m
+ index.html |  40 [32m++++++[m[31m---[m
+ sound.js   |  73 [32m++++++++++++++++[m
+ style.css  | 283 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-------[m
+ 4 files changed, 559 insertions(+), 79 deletions(-)
