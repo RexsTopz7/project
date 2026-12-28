@@ -1,130 +1,93 @@
-const STORAGE_KEY = "signal_lost_endings_v1";
+const STORAGE_KEY = "astral_gate_endings_v1";
 
 const ENDINGS = {
-  ending_signal: "Signal Restored",
-  ending_safe: "Safe Return",
-  ending_shock: "Lights Out",
-};
-
-const ART = {
-  canyon: `
-    <svg viewBox="0 0 800 220" role="img">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#fb7185" stop-opacity="0.35"/>
-        </linearGradient>
-      </defs>
-      <circle cx="650" cy="60" r="44" fill="#fde047" opacity="0.8" class="float-slow"/>
-      <polygon points="0,220 180,105 360,220" fill="#090d16"/>
-      <polygon points="240,220 510,75 800,220" fill="url(#g1)"/>
-      <rect x="95" y="142" width="84" height="32" rx="8" fill="#f8fafc" class="float-slow"/>
-      <circle cx="116" cy="178" r="10" fill="#38bdf8"/>
-      <circle cx="158" cy="178" r="10" fill="#38bdf8"/>
-    </svg>`,
-  drone: `
-    <svg viewBox="0 0 800 220" role="img">
-      <g class="float-slow">
-        <ellipse cx="400" cy="112" rx="92" ry="34" fill="#1e293b" stroke="#f472b6" stroke-width="4"/>
-        <circle cx="400" cy="112" r="18" fill="#facc15"/>
-        <line x1="250" y1="84" x2="550" y2="84" stroke="#38bdf8" stroke-width="5"/>
-        <circle cx="250" cy="84" r="14" fill="#38bdf8"/>
-        <circle cx="550" cy="84" r="14" fill="#38bdf8"/>
-      </g>
-    </svg>`,
-  tower: `
-    <svg viewBox="0 0 800 220" role="img">
-      <rect x="355" y="34" width="90" height="186" rx="10" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/>
-      <line x1="400" y1="4" x2="400" y2="34" stroke="#facc15" stroke-width="4"/>
-      <circle cx="400" cy="12" r="8" fill="#facc15" class="float-slow"/>
-      <rect x="382" y="110" width="36" height="50" rx="5" fill="#2dd4bf" opacity="0.85"/>
-    </svg>`,
-  victory: `
-    <svg viewBox="0 0 800 220" role="img">
-      <circle cx="400" cy="110" r="34" fill="#34d399" class="float-slow"/>
-      <circle cx="400" cy="110" r="64" fill="none" stroke="#34d399" stroke-width="3" opacity="0.65"/>
-      <circle cx="400" cy="110" r="96" fill="none" stroke="#fde047" stroke-width="2" opacity="0.45"/>
-    </svg>`,
-  neutral: `
-    <svg viewBox="0 0 800 220" role="img">
-      <rect x="250" y="64" width="300" height="104" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-      <rect x="282" y="92" width="130" height="48" rx="8" fill="#38bdf8" opacity="0.25"/>
-      <circle cx="485" cy="116" r="24" fill="#34d399" opacity="0.75" class="float-slow"/>
-    </svg>`,
-  danger: `
-    <svg viewBox="0 0 800 220" role="img">
-      <polyline points="200,26 420,104 360,118 590,196" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="400" cy="112" r="56" fill="#f97316" opacity="0.22" class="float-slow"/>
-    </svg>`,
+  ending_ascension: "Celestial Ascension",
+  ending_lantern: "Quiet Lantern",
+  ending_overload: "Rift Overload",
 };
 
 const STORY = {
-  start: {
-    badge: "SECTOR 01 · GLASS CANYON",
-    theme: "canyon",
-    art: "canyon",
-    text: "Your rover stalls at the edge of a neon-lit canyon. A radio ping pulses from an old relay tower while a maintenance drone hums nearby.",
+  shrine: {
+    badge: "ACT I · SKY SHRINE",
+    theme: "shrine",
+    text: "Above a neon-lit metropolis, a spirit lantern flickers beside a broken torii. Walk up to the lantern to claim the Star Seal, or dash straight toward the Spirit Bridge.",
+    hotspots: [
+      { x: 330, label: "Star Lantern", color: "#facc15", action: "take_seal" },
+      { x: 660, label: "Bridge Warp", color: "#38bdf8", action: "go_bridge" },
+    ],
     choices: [
-      { label: "Inspect the maintenance drone", next: "drone", giveItem: "keycard", sfx: "pickup" },
-      { label: "Sprint straight toward the relay tower", next: "tower", hpDelta: -20, shake: true, sfx: "damage" },
+      { label: "Claim the Star Seal from the lantern", next: "bridge", giveItem: "Star Seal", sfx: "pickup" },
+      { label: "Cross the Spirit Bridge immediately", next: "bridge", hpDelta: -15, shake: true, sfx: "portal" },
     ],
   },
-  drone: {
-    badge: "SECTOR 02 · RIDGE DRONE",
-    theme: "drone",
-    art: "drone",
-    text: "The drone sparks awake and drops a glowing keycard before a magenta dust squall rattles your visor.",
+  bridge: {
+    badge: "ACT II · SPIRIT BRIDGE",
+    theme: "bridge",
+    text: "Phantom arcs crackle across the floating bridge. A guardian bell chimes ahead, guarding the Astral Gate.",
+    hotspots: [
+      { x: 410, label: "Guardian Bell", color: "#f472b6", action: "heal_bell" },
+      { x: 690, label: "Astral Gate", color: "#2dd4bf", action: "go_gate" },
+    ],
     choices: [
-      { label: "Head to the relay tower with the keycard", next: "tower", sfx: "click" },
-      { label: "Seal the rover cabin and wait it out", next: "ending_safe", ending: "ending_safe", sfx: "endingNeutral" },
+      { label: "Ring the Guardian Bell (+20 HP)", next: "gate", hpDelta: 20, sfx: "pickup" },
+      { label: "Enter the Astral Gate", next: "gate", sfx: "portal" },
+      { label: "Return to the shrine and rest", next: "ending_lantern", ending: "ending_lantern", sfx: "endingNeutral" },
     ],
   },
-  tower: {
-    badge: "SECTOR 03 · RELAY GATE",
-    theme: "tower",
-    art: "tower",
-    text: "Static crackles across the relay door. A magnetic slot glows softly beside the steel latch.",
+  gate: {
+    badge: "ACT III · ASTRAL GATE",
+    theme: "gate",
+    text: "The Astral Gate hums with twin resonance locks. With the Star Seal, you can stabilize the rift; without it, forcing the seal risks a backlash.",
+    hotspots: [
+      { x: 520, label: "Resonance Lock", color: "#fde047", action: "try_ascend" },
+    ],
     choices: [
       {
-        label: "Slot the keycard and reroute power",
-        next: "ending_signal",
-        requiresItem: "keycard",
-        ending: "ending_signal",
+        label: "Channel the Star Seal into the Gate",
+        next: "ending_ascension",
+        requiresItem: "Star Seal",
+        ending: "ending_ascension",
         sfx: "victory",
       },
-      { label: "Force the panel open barehanded", next: "ending_shock", hpDelta: -80, shake: true, ending: "ending_shock", sfx: "damage" },
-      { label: "Retreat to the rover before impact", next: "ending_safe", ending: "ending_safe", sfx: "endingNeutral" },
+      {
+        label: "Overclock your aura barehanded",
+        next: "ending_overload",
+        hpDelta: -85,
+        shake: true,
+        ending: "ending_overload",
+        sfx: "damage",
+      },
+      { label: "Step back and keep the lantern lit", next: "ending_lantern", ending: "ending_lantern", sfx: "endingNeutral" },
     ],
   },
-  ending_signal: {
-    badge: "ENDING 1/3 · SIGNAL RESTORED",
+  ending_ascension: {
+    badge: "ENDING 1/3 · CELESTIAL ASCENSION",
     theme: "victory",
-    art: "victory",
-    text: "Harmonic chimes lock in. Your coordinates blaze across orbital relays—rescue is officially inbound.",
+    hotspots: [],
+    text: "Golden ribbons spiral across the sky as the Astral Gate opens cleanly. Your name echoes in the city's legends.",
     choices: [],
   },
-  ending_safe: {
-    badge: "ENDING 2/3 · SAFE RETURN",
-    theme: "canyon",
-    art: "neutral",
-    text: "Cabin lights glow warm against the storm. You survive intact, leaving the tower's secret for another expedition.",
+  ending_lantern: {
+    badge: "ENDING 2/3 · QUIET LANTERN",
+    theme: "shrine",
+    hotspots: [],
+    text: "You choose warmth over spectacle. Rain patters gently on the shrine tiles while your lantern stays bright.",
     choices: [],
   },
-  ending_shock: {
-    badge: "ENDING 3/3 · LIGHTS OUT",
+  ending_overload: {
+    badge: "ENDING 3/3 · RIFT OVERLOAD",
     theme: "danger",
-    art: "danger",
-    text: "A crimson arc snaps across the console, dropping your suit telemetry to zero in a burst of static.",
+    hotspots: [],
+    text: "Crimson lightning fractures the seal, draining your stamina before the sky resets.",
     choices: [],
   },
 };
 
-let state = { scene: "start", hp: 100, inventory: [] };
+let state = { scene: "shrine", hp: 100, inventory: [] };
 let unlockedEndings = loadEndings();
 let typingTimer = null;
 
 const cardEl = document.getElementById("scene-card");
-const artEl = document.getElementById("art-stage");
 const badgeEl = document.getElementById("scene-badge");
 const sceneTextEl = document.getElementById("scene-text");
 const choicesEl = document.getElementById("choices");
@@ -137,8 +100,8 @@ const restartBtn = document.getElementById("restart-btn");
 
 function loadEndings() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
   } catch {
     return [];
   }
@@ -160,15 +123,14 @@ function typeText(target, text) {
     target.textContent += text[i];
     i += 1;
     if (i >= text.length) clearInterval(typingTimer);
-  }, 16);
+  }, 15);
 }
 
 function renderEndingsBar() {
-  const total = Object.keys(ENDINGS).length;
-  endingsEl.textContent = `Endings: ${unlockedEndings.length}/${total}`;
+  const entries = Object.entries(ENDINGS);
+  endingsEl.textContent = `Endings: ${unlockedEndings.length}/${entries.length}`;
   chipsEl.innerHTML = "";
-
-  for (const [id, title] of Object.entries(ENDINGS)) {
+  for (const [id, title] of entries) {
     const chip = document.createElement("span");
     const found = unlockedEndings.includes(id);
     chip.className = `chip ${found ? "unlocked" : ""}`;
@@ -177,66 +139,108 @@ function renderEndingsBar() {
   }
 }
 
-function triggerShake() {
-  cardEl.classList.remove("shake");
-  void cardEl.offsetWidth;
-  cardEl.classList.add("shake");
+function handleHotspot(hotspot) {
+  if (hotspot.action === "take_seal") {
+    if (!state.inventory.includes("Star Seal")) state.inventory.push("Star Seal");
+    SoundFX.pickup();
+    state.scene = "bridge";
+    render(false);
+  } else if (hotspot.action === "go_bridge") {
+    state.hp -= 15;
+    SoundFX.portal();
+    state.scene = "bridge";
+    render(true);
+  } else if (hotspot.action === "heal_bell") {
+    state.hp = Math.min(100, state.hp + 20);
+    SoundFX.pickup();
+    state.scene = "gate";
+    render(false);
+  } else if (hotspot.action === "go_gate") {
+    SoundFX.portal();
+    state.scene = "gate";
+    render(false);
+  } else if (hotspot.action === "try_ascend") {
+    if (state.inventory.includes("Star Seal")) {
+      saveEnding("ending_ascension");
+      SoundFX.victory();
+      state.scene = "ending_ascension";
+      render(false);
+    } else {
+      state.hp -= 85;
+      saveEnding("ending_overload");
+      SoundFX.damage();
+      state.scene = "ending_overload";
+      render(true);
+    }
+  }
 }
 
 function render(shake = false) {
   const scene = STORY[state.scene];
-  state.hp = Math.max(0, state.hp);
+  state.hp = Math.max(0, Math.min(100, state.hp));
+  const dead = state.hp === 0;
 
-  document.body.dataset.theme = state.hp === 0 ? "danger" : scene.theme;
-  badgeEl.textContent = state.hp === 0 ? "CRITICAL FAILURE" : scene.badge;
-  artEl.innerHTML = ART[state.hp === 0 ? "danger" : scene.art] || "";
-
+  document.body.dataset.theme = dead ? "danger" : scene.theme;
+  badgeEl.textContent = dead ? "STAMINA DEPLETED" : scene.badge;
   hpEl.textContent = `HP: ${state.hp}`;
-  invEl.textContent = `Bag: ${state.inventory.length ? state.inventory.join(", ") : "empty"}`;
+  invEl.textContent = `Relics: ${state.inventory.length ? state.inventory.join(", ") : "none"}`;
   renderEndingsBar();
 
-  cardEl.style.animation = "none";
-  void cardEl.offsetWidth;
-  cardEl.style.animation = "cardEnter 0.35s ease";
-  if (shake) triggerShake();
+  World2D.setSceneWorld({
+    theme: dead ? "danger" : scene.theme,
+    hotspots: dead ? [] : scene.hotspots,
+    onInteract: handleHotspot,
+  });
 
-  const finalText =
-    state.hp === 0
-      ? "Your suit telemetry hits zero. Static swallows the canyon before rescue locks on."
-      : scene.text;
-  typeText(sceneTextEl, finalText);
+  if (shake) {
+    cardEl.classList.remove("shake");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("shake");
+    World2D.triggerHitFlash();
+  }
+
+  typeText(
+    sceneTextEl,
+    dead ? "Your aura collapses into static. Press R to reboot the timeline." : scene.text
+  );
 
   choicesEl.innerHTML = "";
-  const available = scene.choices.filter(
-    (c) => !c.requiresItem || state.inventory.includes(c.requiresItem)
-  );
+  const available = dead
+    ? []
+    : scene.choices.filter((c) => !c.requiresItem || state.inventory.includes(c.requiresItem));
 
   available.forEach((choice, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "choice-btn";
     btn.innerHTML = `<span>${choice.label}</span><span class="choice-key">${idx + 1}</span>`;
-    btn.addEventListener("click", () => selectChoice(choice));
+    btn.addEventListener("click", () => {
+      if (choice.sfx && SoundFX[choice.sfx]) SoundFX[choice.sfx]();
+      if (choice.hpDelta) state.hp += choice.hpDelta;
+      if (choice.giveItem && !state.inventory.includes(choice.giveItem)) {
+        state.inventory.push(choice.giveItem);
+      }
+      if (choice.ending) saveEnding(choice.ending);
+      state.scene = choice.next;
+      render(Boolean(choice.shake));
+    });
     choicesEl.appendChild(btn);
   });
 }
 
-function selectChoice(choice) {
-  if (choice.sfx && SoundFX[choice.sfx]) SoundFX[choice.sfx]();
-  if (choice.hpDelta) state.hp += choice.hpDelta;
-  if (choice.giveItem && !state.inventory.includes(choice.giveItem)) {
-    state.inventory.push(choice.giveItem);
-  }
-  if (choice.ending) saveEnding(choice.ending);
-  state.scene = choice.next;
-  render(Boolean(choice.shake));
-}
-
 function restartGame() {
   SoundFX.reset();
-  state = { scene: "start", hp: 100, inventory: [] };
+  state = { scene: "shrine", hp: 100, inventory: [] };
   render(false);
 }
+
+document.querySelectorAll(".pad-btn").forEach((btn) => {
+  const code = btn.dataset.key;
+  btn.addEventListener("pointerdown", () => World2D.setKey(code, true));
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
+    btn.addEventListener(ev, () => World2D.setKey(code, false))
+  );
+});
 
 soundBtn.addEventListener("click", () => {
   const next = !SoundFX.isEnabled();
@@ -248,7 +252,8 @@ soundBtn.addEventListener("click", () => {
 
 restartBtn.addEventListener("click", restartGame);
 
-document.addEventListener("keydown", (e) => {
+window.addEventListener("keydown", (e) => {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "Space"].includes(e.code)) e.preventDefault();
   if (e.key.toLowerCase() === "r") {
     restartGame();
     return;
@@ -257,7 +262,11 @@ document.addEventListener("keydown", (e) => {
   if (num >= 1 && num <= 9) {
     const btns = choicesEl.querySelectorAll(".choice-btn");
     if (btns[num - 1]) btns[num - 1].click();
+    return;
   }
+  World2D.setKey(e.code, true);
 });
+
+window.addEventListener("keyup", (e) => World2D.setKey(e.code, false));
 
 render(false);
