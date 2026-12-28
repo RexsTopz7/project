@@ -3,32 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal Lost — Interactive Story</title>
+  <title>Signal Lost — Interactive Arcade Novel</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-theme="canyon">
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="grain-layer" aria-hidden="true"></div>
+
   <main class="game-shell">
     <header class="hud">
       <div>
-        <p class="eyebrow">BRANCHING NARRATIVE</p>
+        <p class="eyebrow">INTERACTIVE VISUAL NOVEL</p>
         <h1>Signal Lost</h1>
       </div>
-      <div class="stats">
-        <span id="hp-display">HP: 100</span>
-        <span id="inv-display">Bag: empty</span>
+      <div class="hud-right">
+        <div class="stats">
+          <span id="hp-display" class="pill">HP: 100</span>
+          <span id="inv-display" class="pill">Bag: empty</span>
+          <span id="endings-display" class="pill">Endings: 0/3</span>
+        </div>
+        <div class="controls">
+          <button id="sound-btn" type="button" class="mini-btn" aria-pressed="false">SFX: ON</button>
+          <button id="restart-btn" type="button" class="mini-btn">Restart (R)</button>
+        </div>
       </div>
     </header>
 
-    <section class="scene-card">
-      <p id="scene-text" class="scene-text"></p>
-      <div id="choices" class="choices"></div>
+    <section class="scene-card" id="scene-card">
+      <div class="art-stage" id="art-stage" aria-hidden="true"></div>
+      <div class="scene-body">
+        <div id="scene-badge" class="scene-badge">SECTOR 01</div>
+        <p id="scene-text" class="scene-text"></p>
+        <div id="choices" class="choices"></div>
+      </div>
     </section>
 
-    <footer class="actions">
-      <button id="restart-btn" type="button">Restart Story</button>
-    </footer>
+    <section class="endings-bar" aria-label="Ending tracker">
+      <span class="endings-label">Discovered Endings:</span>
+      <div id="ending-chips" class="ending-chips"></div>
+    </section>
   </main>
 
+  <script src="sound.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
